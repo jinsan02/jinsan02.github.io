@@ -205,3 +205,33 @@ figcaption {margin-top:8px}
   .network[data-stage="2"] .upstream:not(.selected) {opacity:.23}
   .network[data-stage="0"] .layer-0 .bead,.network[data-stage="1"] .layer-1 .bead,.network[data-stage="2"] .layer-2 .bead {box-shadow:0 0 20px var(--tone)}
 }
+
+/* Shared navigation keeps the same three destinations on every page. */
+header :is(.key-links,.key-links a) {display:flex;align-items:center}
+header nav.key-links {gap:clamp(8px,1.4vw,22px)}
+header nav.key-links a {min-height:44px;min-width:44px;justify-content:center;padding:0 8px;font-size:15px;font-weight:650;text-decoration:none;color:#eeeade}
+header nav.key-links .project-shortcut {padding:0 17px;background:#edbc83;color:#201a12;border-radius:6px}
+header nav.key-links .project-shortcut:hover {background:#ffce94;color:#201a12}
+header nav.key-links a:is(:hover,[aria-current="page"]) {text-decoration:underline;text-underline-offset:5px}
+@media screen {
+  .reader-page {--night:#111310;--ink:#f5f1e8;--muted:#c3c5b9;--rule:#45483e;--ai:#ecc08c;--data:#95dbca;--award:#edbc83;background:var(--night)}
+  .reader-page .signature img {filter:invert(83%) sepia(12%) saturate(1070%)}
+  .reader-heading .folio,.reader-page .reader a:not(.route-entry) {color:#f0c892}
+  .reader-page .reader-heading .lede {color:#e6e5da;max-width:48ch}
+  .reader-page :is(.story,.essay,.timeline,.route-entry) p {color:#dfdfd4;line-height:1.85}
+  .reader-page :is(.story,.essay) p {max-width:68ch}
+  .reader-page :is(.finding,.evaluation) {background:#242820;border-left-color:var(--ai)}
+  .reader-page .choices button {background:#1e231d;border-color:#878d7b}
+  .reader-page .choices [aria-pressed=true] {background:#ecc08c;color:#201a12}
+  .reader-page .track {background:#505448}
+  .reader-page .route-entry h2 {color:#f0c892}
+  .reader-page .timeline .venue,.reader-page figcaption {color:var(--muted)}
+  .reader-page :is(.back,.reader-end a,.links a,.story .evidence) {display:inline-flex;align-items:center;min-height:44px}
+  .reader-page .reader-heading .back {text-decoration:underline;text-underline-offset:5px}
+  .reader-page .footer-links a:hover {text-decoration:underline}
+}
+@media(max-width:480px) {
+  header nav.key-links {gap:8px}
+  header nav.key-links a {font-size:14px;padding:0 4px}
+  header nav.key-links .project-shortcut {padding:0 10px}
+}
