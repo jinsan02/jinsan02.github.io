@@ -22,7 +22,7 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
   const groups = [
     ['.section-head','h2,p'],
     ['.track-group','h3,.cards>li'],
-    ['.honors ul','li'],
+    ['.honors','.cards>li'],
     ['.reader-heading','h1,.lede,.folio'],
     ['.reader .story,.reader .essay','h2,p,.finding,.evaluation,.links'],
     ['.reader .media','figure'],

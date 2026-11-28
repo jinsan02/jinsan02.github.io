@@ -129,21 +129,55 @@
     <section class="casebook honors" id="honors" aria-labelledby="honor-title" tabindex="-1">
       <div class="section-head">
         <h2 id="honor-title">수상</h2>
-        <p>대회·학술·캡스톤에서 받은 상 7건입니다. 항목을 누르면 맡은 일을 볼 수 있습니다.</p>
+        <p>대회·학술·캡스톤에서 받은 상 7건입니다. 프로젝트가 있는 카드는 GitHub 저장소로 연결됩니다.</p>
       </div>
-      <ul>
-        <li><a href="awards.html#capstone"><time datetime="2026-11-11">2026.11.11</time><span>한신 AI·SW 페스티벌 캡스톤디자인 경진대회</span><strong>은상</strong></a></li>
-        <li><a href="awards.html#matter"><time datetime="2026-10-16">2026.10.16</time><span>지능형 홈(AI@Home) Matter AX Sprint 2026</span><strong>우수상 · 한국AI스마트홈산업협회장상</strong></a></li>
-        <li><a href="awards.html#bridge"><time datetime="2026-08-28">2026.08.28</time><span>한일 브릿지 아이디어톤</span><strong>최우수상</strong></a></li>
-        <li><a href="awards.html#agent"><time datetime="2026-08-11">2026.08.11</time><span>AI·SW중심대학 디지털 경진대회</span><strong>AI부문 후원기업상 · 팀스파르타</strong></a></li>
-        <li><a href="awards.html#fall-detection"><time datetime="2026-07-03">2026.07.03</time><span>한국디지털콘텐츠학회 하계종합학술대회</span><strong>대학생 논문경진대회 동상</strong></a></li>
-        <li><a href="awards.html#sumtech"><time datetime="2025-10-31">2025.10.31</time><span>SUMTECH 해커톤 2025</span><strong>장려상</strong></a></li>
-        <li><a href="awards.html#voice-guide"><time datetime="2025-08-18">2025.08.18</time><span>대한산업경영학회 제27회 융합학술대회</span><strong>최우수논문상</strong></a></li>
+      <ul class="cards award-cards">
+        <li><div class="card">
+          <strong class="hook">은상</strong>
+          <b class="card-title">한신 AI·SW 페스티벌 캡스톤디자인 경진대회</b>
+          <span class="hook-note">팀 ‘꽈당’으로 참가</span>
+          <span class="card-foot"><span class="card-meta">2026.11.11</span></span></div></li>
+        <li><a class="card" href="https://github.com/jinsan02/gonogo-aihome">
+          <strong class="hook">우수상</strong>
+          <b class="card-title">지능형 홈(AI@Home) Matter AX Sprint 2026</b>
+          <span class="hook-note">한국AI스마트홈산업협회장상</span>
+          <span class="card-text">Go/No-Go 팀에서 Pi 허브와 Safety Gate, 판단 보류 시에만 쓰는 로컬 LLM을 맡았습니다.</span>
+          <span class="card-foot"><span class="card-meta">2026.10.16</span><span class="go">GitHub</span></span></a></li>
+        <li><a class="card" href="https://github.com/jinsan02/2026_Korea_Japan_Bridge_ideathon">
+          <strong class="hook">최우수상</strong>
+          <b class="card-title">한일 브릿지 아이디어톤</b>
+          <span class="hook-note">한·일 4인 팀 · 2박 3일</span>
+          <span class="card-text">공공문서 사진을 다음 행동으로 안내하는 AI Door의 기술·개발을 맡았습니다.</span>
+          <span class="card-foot"><span class="card-meta">2026.08.28</span><span class="go">GitHub</span></span></a></li>
+        <li><a class="card" href="https://github.com/jinsan02/2026-ai-sw-digital-competition-ai-track">
+          <strong class="hook">후원기업상</strong>
+          <b class="card-title">AI·SW중심대학 디지털 경진대회 AI부문</b>
+          <span class="hook-note">팀스파르타 · 대회 최종 9위/269팀</span>
+          <span class="card-text">4인 팀장으로 실험 기준과 제출 운영, 추론 파이프라인을 맡았습니다.</span>
+          <span class="card-foot"><span class="card-meta">2026.08.11</span><span class="go">GitHub</span></span></a></li>
+        <li><a class="card" href="https://github.com/jinsan02/safewave-ai-ambient-monitoring">
+          <strong class="hook">동상</strong>
+          <b class="card-title">한국디지털콘텐츠학회 대학생 논문경진대회</b>
+          <span class="hook-note">하계종합학술대회 · 팀 논문</span>
+          <span class="card-text">WiFi CSI와 음향 신호를 함께 쓰는 낙상 감지 시스템의 설계 방향을 정리했습니다.</span>
+          <span class="card-foot"><span class="card-meta">2026.07.03</span><span class="go">GitHub</span></span></a></li>
+        <li><a class="card" href="https://github.com/jinsan02/2025SUMTECH_DreamTrack">
+          <strong class="hook">장려상</strong>
+          <b class="card-title">SUMTECH 해커톤 2025</b>
+          <span class="hook-note">5인 팀 NextLeap · 무박 2일</span>
+          <span class="card-text">AI 파이프라인과 단계 사이의 데이터 형식, 프롬프트 설계를 맡았습니다.</span>
+          <span class="card-foot"><span class="card-meta">2025.10.31</span><span class="go">GitHub</span></span></a></li>
+        <li><div class="card">
+          <strong class="hook">최우수논문상</strong>
+          <b class="card-title">대한산업경영학회 융합학술대회</b>
+          <span class="hook-note">공동 저자</span>
+          <span class="card-text">시각장애인을 위한 자가진단키트 음성 안내 기술 연구에 참여했습니다.</span>
+          <span class="card-foot"><span class="card-meta">2025.08.18</span></span></div></li>
       </ul>
     </section>
   </main>
   <footer class="shell colophon">
-    <p class="sign-off">노진산<span>AI·ML Engineer</span></p>
+    <p class="sign-off">노진산<span>AI·데이터 엔지니어</span></p>
     <div class="footer-links"><a href="mailto:jinsan.roh.dev@gmail.com">jinsan.roh.dev@gmail.com</a><a href="https://github.com/jinsan02">GitHub<span class="ext"></span></a><a href="https://velog.io/@haribomalibu/posts">Velog<span class="ext"></span></a><a href="https://safe-night-557.notion.site/3cff066a406780549f81e6ff393adaa5">상세 포트폴리오<span class="ext"></span></a><a href="assets/출처.json">그림 출처</a></div>
   </footer>
 </body>
