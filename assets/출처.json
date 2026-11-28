@@ -4,7 +4,8 @@
     "jinsan02/strata-local-llm": "fed5bd76cb9cfe2dee39d3af6f2eececca5d3b40",
     "jinsan02/qwen-llmops": "4c54f2520710b1a0a25d6de14823a712a22c6d12",
     "jinsan02/kotokenlab": "dde6471bbf97a98561a50ce9e8b96f63b1c14b00",
-    "encore-ai-campus/mlo-03-p2-team2": "3dda0235c429b13892ba135df3f42f8eeca4e6cb"
+    "encore-ai-campus/mlo-03-p2-team2": "3dda0235c429b13892ba135df3f42f8eeca4e6cb",
+    "jinsan02/2026-ai-sw-digital-competition-ai-track": "175a0fe964630cac40ad9f401d2526dac97ed3d0"
   },
   "assets": [
     {
@@ -26,6 +27,12 @@
       "file": "qwen-grafana.png",
       "url": "https://github.com/jinsan02/qwen-llmops/blob/4c54f2520710b1a0a25d6de14823a712a22c6d12/docs/img/grafana_m5_llmops_20260925.png",
       "sha256": "d1aae96d867c4d0a703902e333fee22f42ee216b79a056c1f48c6823394db3de"
+    },
+    {
+      "file": "agent-inference.png",
+      "url": "https://github.com/jinsan02/2026-ai-sw-digital-competition-ai-track/blob/175a0fe964630cac40ad9f401d2526dac97ed3d0/docs/img/inference_architecture.svg",
+      "note": "원본 SVG의 다크 모드 스타일을 빼고 2048×1264 PNG로 렌더링",
+      "sha256_source": "62785750893cab77ad6fa8e21761c75bbaab395e16bf4bf4fc6282b39d458263"
     }
   ]
 }

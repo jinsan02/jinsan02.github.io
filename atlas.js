@@ -12,7 +12,7 @@ const header = document.querySelector('.atlas-mast');
 const stages = [
   {name:'INPUT', nodes:[['프로필','profile.html'],['작업 방식','profile.html#method']]},
   {name:'HIDDEN', nodes:[['AI 평가·서빙','ai.html'],['데이터 엔지니어링','data.html'],['대회·학술','#honors']]},
-  {name:'OUTPUT', nodes:[['Strata Local LLM','strata.html'],['Qwen LLMOps','qwen.html'],['KoTokenLab','kotokenlab.html'],['Chicago Food Inspections','chicago.html'],['다락큐브','darak.html'],['수상 기록','#honors']]}
+  {name:'OUTPUT', nodes:[['Strata Local LLM','strata.html'],['AI Agent 행동 예측','agent.html'],['Qwen LLMOps','qwen.html'],['KoTokenLab','kotokenlab.html'],['Chicago Food Inspections','chicago.html'],['다락큐브','darak.html']]}
 ];
 const chapterPositions = [0,.52,1];
 const clamp = v => Math.max(0,Math.min(1,v));
@@ -52,7 +52,6 @@ function showStage(next) {
   linkWidths=[];lastCamera='';
   scene?.select(next,-1);
   buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===next)));
-  flight.querySelector('.instrument-note span').textContent=data.name;
 }
 function pinLabels() {
   const placed=[];

@@ -3,58 +3,132 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101210">
-  <meta name="description" content="노진산의 AI 평가·서빙과 데이터 엔지니어링 포트폴리오. 신경망의 세 층을 지나 프로젝트와 수상 기록을 탐색하세요.">
+  <meta name="theme-color" content="#111310">
+  <meta name="description" content="노진산(AI·ML 엔지니어, 2027년 2월 졸업 예정)의 포트폴리오. 로컬 LLM 평가, AI 에이전트 행동 예측, LLMOps, 데이터 매칭 프로젝트와 수상 기록.">
+  <meta property="og:title" content="Neural Atlas · 노진산 포트폴리오">
+  <meta property="og:description" content="모델의 평가 기준을 먼저 정하고, 서비스가 실패하는 지점을 기록해 검증합니다.">
+  <meta property="og:image" content="https://jinsan02.github.io/assets/network-cover.png">
+  <meta property="og:type" content="website">
   <title>Neural Atlas · 노진산 포트폴리오</title>
   <link rel="icon" href="assets/orbit.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="atlas.css">
-
-  <script type="module" src="atlas.js"></script><script defer src="script.js"></script>
-<link rel="stylesheet" href="interface.css"></head>
+  <script type="module" src="atlas.js"></script>
+  <script defer src="script.js"></script>
+</head>
 <body class="expedition">
-  <a class="skip" href="#directory">자료 목록으로 건너뛰기</a>
+  <a class="skip" href="#directory">프로젝트 목록으로 건너뛰기</a>
   <header class="atlas-mast site-header">
-    <a class="identity" href="index.html"><img src="assets/orbit.svg" alt="" width="26" height="26">노진산 <span>/ Jinsan Roh</span></a>
-    <nav class="key-links" aria-label="주요 메뉴"><a href="profile.html">프로필</a><a class="project-shortcut" href="#directory">프로젝트 보기</a><a href="#honors">수상</a></nav>
+    <a class="identity" href="index.html"><img src="assets/orbit.svg" alt="" width="26" height="26">노진산 <span>Jinsan Roh</span></a>
+    <nav class="key-links" aria-label="주요 메뉴"><a href="profile.html">프로필</a><a href="#directory">프로젝트</a><a href="#honors">수상</a></nav>
   </header>
   <main>
-    <section class="flight" aria-label="신경망 탐험">
+    <section class="flight" aria-label="소개와 신경망 탐색">
       <div class="deck">
+        <div class="narrative">
+          <h1><span>Neural</span><em>Atlas<span>.</span></em></h1>
+          <p class="intro"><strong>노진산 · AI·ML 엔지니어</strong> 모델의 평가 기준을 먼저 정하고, 서비스가 실패하는 지점을 기록해 검증합니다. 2027년 2월 졸업 예정.</p>
+          <div class="hero-actions">
+            <a class="button" href="#directory">프로젝트 보기</a>
+            <a class="text-link" href="https://github.com/jinsan02">GitHub<span class="ext"></span></a>
+            <a class="text-link" href="mailto:jinsan.roh.dev@gmail.com">이메일</a>
+          </div>
+        </div>
         <div class="instrument">
           <div class="volume"><canvas aria-hidden="true"></canvas><div class="probes"></div></div>
-          <div class="instrument-note" aria-hidden="true">MLP &nbsp;/&nbsp; <span>INPUT</span></div>
-        </div>
-        <nav class="contact-dock" aria-label="연락 및 외부 프로필"><a class="social-icon" href="https://github.com/jinsan02" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" width="21" height="21"><use href="assets/contact.svg#github"></use></svg></a><a class="social-icon" href="https://velog.io/@haribomalibu/posts" aria-label="Velog" title="Velog"><svg aria-hidden="true" width="21" height="21"><use href="assets/contact.svg#velog"></use></svg></a><a class="social-icon" href="mailto:jinsanroh.dev@gmail.com" aria-label="이메일 보내기" title="jinsanroh.dev@gmail.com"><svg aria-hidden="true" width="21" height="21"><use href="assets/contact.svg#mail"></use></svg></a></nav>
-        <div class="narrative">
-          <p class="eyebrow">Jinsan Roh <i></i> AI &amp; Data</p>
-          <h1><span>Neural</span><em>Atlas<span>.</span></em></h1>
         </div>
         <div class="flight-controls" hidden>
-          <nav class="stops" aria-label="탐색할 층">
-            <button type="button" aria-pressed="true"><span>01</span> Input</button>
-            <button type="button" aria-pressed="false"><span>02</span> Hidden</button>
-            <button type="button" aria-pressed="false"><span>03</span> Output</button>
+          <nav class="stops" aria-label="신경망 층 이동">
+            <button type="button" aria-pressed="true">Input <span>프로필</span></button>
+            <button type="button" aria-pressed="false">Hidden <span>분야</span></button>
+            <button type="button" aria-pressed="false">Output <span>프로젝트</span></button>
           </nav>
-          <div class="control-end"><span class="scroll-tip">스크롤로 탐험</span><button type="button" class="pause" aria-label="신호 애니메이션 일시 정지" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button></div>
+          <div class="control-end"><span class="scroll-tip">스크롤하면 다음 층으로 이동합니다</span><button type="button" class="pause" aria-label="신호 애니메이션 일시 정지" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button></div>
           <div class="travel-track" aria-hidden="true"><i></i></div>
         </div>
       </div>
     </section>
+
     <section id="directory" class="casebook" aria-labelledby="index-title" tabindex="-1">
-      <h2 id="index-title">프로젝트</h2>
-      <article class="case"><div><h3><a id="n-strata" href="strata.html"><b>Strata Local LLM</b></a></h3><p>튜닝에 쓰지 않은 과제로 로컬 코딩 모델의 버그 수정과 테스트 작성 능력을 비교했습니다.</p><a class="case-action" href="strata.html" aria-label="Strata Local LLM 상세 보기">자세히 보기</a></div><a class="case-image" href="strata.html" aria-label="Strata Local LLM 상세 보기"><img loading="lazy" src="assets/strata-evaluation.png" alt="작업 유형별 최종 평가 결과"></a></article>
-      <article class="case"><div><h3><a id="n-qwen" href="qwen.html"><b>Qwen LLMOps</b></a></h3><p>개발 PC에서 합성 센서 입력으로 모델을 호출하고, 응답이 입력 근거와 규칙을 따르는지 검증했습니다.</p><a class="case-action" href="qwen.html" aria-label="Qwen LLMOps 상세 보기">자세히 보기</a></div><a class="case-image" href="qwen.html" aria-label="Qwen LLMOps 상세 보기"><img loading="lazy" src="assets/qwen-grafana.png" alt="합성 트래픽을 흘려 확인한 Grafana 대시보드"></a></article>
-      <article class="case"><div><h3><a id="n-chicago" href="chicago.html"><b>Chicago Food Inspections</b></a></h3><p>같은 면허번호의 발급·갱신 이력을 점검일과 대조하고 후보가 없거나 여러 개인 경우를 나눴습니다.</p><a class="case-action" href="chicago.html" aria-label="Chicago Food Inspections 상세 보기">자세히 보기</a></div><a class="case-image" href="chicago.html" aria-label="Chicago Food Inspections 상세 보기"><img loading="lazy" src="assets/chicago-erd.png" alt="팀이 설계한 시카고 데이터 통합 ERD"></a></article>
-      <nav class="more-work" aria-label="다른 프로젝트"><a id="n-kotokenlab" href="kotokenlab.html">KoTokenLab <span>한국어 토큰과 모델 품질</span></a><a id="n-darak" href="darak.html">다락큐브 <span>예약 이벤트의 기록 신뢰성</span></a></nav>
+      <div class="section-head">
+        <h2 id="index-title">프로젝트</h2>
+        <p>평가 조건과 본인 역할을 함께 적었습니다. 팀 성과와 개인 기여는 각 상세 페이지에서 나눠 설명합니다.</p>
+      </div>
+
+      <article class="case">
+        <div class="case-text">
+          <h3><a id="n-strata" href="strata.html">Strata Local LLM</a></h3>
+          <p class="case-meta">개인 프로젝트 · 2026.11 · 로컬 LLM 평가</p>
+          <p>16GB GPU에서 돌린 코딩 모델에 어떤 일을 맡길지, 튜닝에 쓰지 않은 과제로 따로 평가해 정했습니다.</p>
+          <p class="metric"><b>68 / 90회</b><span>튜닝과 분리한 30과제 × 3회 평가에서 통과</span></p>
+          <a class="case-action" href="strata.html">평가 과정 보기</a>
+        </div>
+        <a class="case-image" href="strata.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="assets/strata-evaluation.png" alt="" width="1200" height="700"></a>
+      </article>
+
+      <article class="case">
+        <div class="case-text">
+          <h3><a id="n-agent" href="agent.html">AI Agent 행동 예측</a></h3>
+          <p class="case-meta">4인 팀장 · 2026.07–08 · 코드 제출형 대회</p>
+          <p>AI 코딩 에이전트의 다음 행동을 14개 중 하나로 예측했습니다. 1GB·10분 제한을 추론 구조로 풀었습니다.</p>
+          <p class="metric"><b>0.4358 → 0.7977</b><span>Macro-F1 · 예선 8위로 본선 진출, 대회 최종 9위/269팀</span></p>
+          <a class="case-action" href="agent.html">추론 구조 보기</a>
+        </div>
+        <a class="case-image" href="agent.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="assets/agent-inference.png" alt="" width="2048" height="1264"></a>
+      </article>
+
+      <article class="case">
+        <div class="case-text">
+          <h3><a id="n-qwen" href="qwen.html">Qwen LLMOps</a></h3>
+          <p class="case-meta">개인 트랙 · 2026.06– · SafeWave 판단 모듈</p>
+          <p>센서 위험 신호를 설명하는 언어 모델이 입력 근거와 응답 규칙을 지키는지 평가하고, 서빙 경로와 회귀 검사를 붙였습니다.</p>
+          <p class="metric"><b>317 / 328건</b><span>합성 평가에서 strict 규칙 준수 · 개발 PC 기준</span></p>
+          <a class="case-action" href="qwen.html">평가와 서빙 보기</a>
+        </div>
+        <a class="case-image" href="qwen.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="assets/qwen-grafana.png" alt="" width="1400" height="900"></a>
+      </article>
+
+      <article class="case">
+        <div class="case-text">
+          <h3><a id="n-chicago" href="chicago.html">Chicago Food Inspections</a></h3>
+          <p class="case-meta">5인 팀 · 인허가 매칭 담당</p>
+          <p>위생 점검일에 유효했던 영업허가를 찾고, 후보가 없거나 여러 개인 경우를 성공률 하나로 합치지 않았습니다.</p>
+          <p class="metric"><b>318,552건</b><span>원천 교체 뒤에도 기존 점검의 매칭 결과를 그대로 유지</span></p>
+          <a class="case-action" href="chicago.html">매칭 검증 보기</a>
+        </div>
+        <a class="case-image" href="chicago.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="assets/chicago-erd.png" alt="" width="1200" height="900"></a>
+      </article>
+
+      <div class="more-work">
+        <h3>다른 작업</h3>
+        <ul>
+          <li><a id="n-kotokenlab" href="kotokenlab.html"><b>KoTokenLab</b><span>한국어 토큰을 30.2% 줄였을 때 모델 품질에 생긴 변화</span></a></li>
+          <li><a id="n-darak" href="darak.html"><b>다락큐브</b><span>예약 이벤트 기록이 끊긴 위치를 찾는 계측과 잠금</span></a></li>
+          <li><a href="https://github.com/jinsan02/2026_Korea_Japan_Bridge_ideathon"><b>AI Door<span class="ext"></span></b><span>공공문서 사진을 다음 행동으로 안내하는 모바일 웹 · 한일 브릿지 최우수상</span></a></li>
+        </ul>
+      </div>
     </section>
-    <section class="casebook honors" id="honors" aria-labelledby="honor-title" tabindex="-1"><h2 id="honor-title">수상</h2><ul><li><a href="awards.html#capstone"><time datetime="2026-11-11">2026.11.11</time><span>한신 AI·SW 페스티벌 캡스톤디자인 경진대회</span><strong>은상</strong></a></li>
-<li><a href="awards.html#matter"><time datetime="2026-10-16">2026.10.16 · 결과 확인</time><span>지능형 홈(AI@Home) Matter AX Sprint 2026</span><strong>우수상 · 한국AI스마트홈산업협회장상</strong></a></li>
-<li><a href="awards.html#bridge"><time datetime="2026-08-28">2026.08.28</time><span>한일 브릿지 아이디어톤</span><strong>최우수상</strong></a></li>
-<li><a href="awards.html#agent"><time datetime="2026-08-11">2026.08.11</time><span>AI·SW중심대학 디지털 경진대회</span><strong>AI부문 후원기업상 · 팀스파르타</strong></a></li>
-<li><a href="awards.html#fall-detection"><time datetime="2026-07-03">2026.07.03</time><span>한국디지털콘텐츠학회 하계종합학술대회</span><strong>대학생 논문경진대회 동상</strong></a></li>
-<li><a href="awards.html#voice-guide"><time datetime="2025-08-18">2025.08.18</time><span>대한산업경영학회 제27회 융합학술대회</span><strong>최우수논문상</strong></a></li></ul></section>
+
+    <section class="casebook honors" id="honors" aria-labelledby="honor-title" tabindex="-1">
+      <div class="section-head">
+        <h2 id="honor-title">수상</h2>
+        <p>대회·학술·캡스톤에서 받은 상 7건입니다. 항목을 누르면 맡은 일을 볼 수 있습니다.</p>
+      </div>
+      <ul>
+        <li><a href="awards.html#capstone"><time datetime="2026-11-11">2026.11.11</time><span>한신 AI·SW 페스티벌 캡스톤디자인 경진대회</span><strong>은상</strong></a></li>
+        <li><a href="awards.html#matter"><time datetime="2026-10-16">2026.10.16</time><span>지능형 홈(AI@Home) Matter AX Sprint 2026</span><strong>우수상 · 한국AI스마트홈산업협회장상</strong></a></li>
+        <li><a href="awards.html#bridge"><time datetime="2026-08-28">2026.08.28</time><span>한일 브릿지 아이디어톤</span><strong>최우수상</strong></a></li>
+        <li><a href="awards.html#agent"><time datetime="2026-08-11">2026.08.11</time><span>AI·SW중심대학 디지털 경진대회</span><strong>AI부문 후원기업상 · 팀스파르타</strong></a></li>
+        <li><a href="awards.html#fall-detection"><time datetime="2026-07-03">2026.07.03</time><span>한국디지털콘텐츠학회 하계종합학술대회</span><strong>대학생 논문경진대회 동상</strong></a></li>
+        <li><a href="awards.html#sumtech"><time datetime="2025-10-31">2025.10.31</time><span>SUMTECH 해커톤 2025</span><strong>장려상</strong></a></li>
+        <li><a href="awards.html#voice-guide"><time datetime="2025-08-18">2025.08.18</time><span>대한산업경영학회 제27회 융합학술대회</span><strong>최우수논문상</strong></a></li>
+      </ul>
+    </section>
   </main>
-  <footer class="shell colophon"><span>노진산 · AI / Data Engineer</span><div class="footer-links"><a class="social-icon" href="https://github.com/jinsan02" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" width="21" height="21"><use href="assets/contact.svg#github"></use></svg></a><a class="social-icon" href="https://velog.io/@haribomalibu/posts" aria-label="Velog" title="Velog"><svg aria-hidden="true" width="21" height="21"><use href="assets/contact.svg#velog"></use></svg></a><a class="social-icon" href="mailto:jinsanroh.dev@gmail.com" aria-label="이메일 보내기" title="jinsanroh.dev@gmail.com"><svg aria-hidden="true" width="21" height="21"><use href="assets/contact.svg#mail"></use></svg></a><a href="assets/출처.json">그림 출처</a><a href="https://safe-night-557.notion.site/3cff066a406780549f81e6ff393adaa5">상세 포트폴리오</a></div></footer>
+  <footer class="shell colophon">
+    <p class="sign-off">노진산<span>AI·ML Engineer</span></p>
+    <div class="footer-links"><a href="mailto:jinsan.roh.dev@gmail.com">jinsan.roh.dev@gmail.com</a><a href="https://github.com/jinsan02">GitHub<span class="ext"></span></a><a href="https://velog.io/@haribomalibu/posts">Velog<span class="ext"></span></a><a href="https://safe-night-557.notion.site/3cff066a406780549f81e6ff393adaa5">상세 포트폴리오<span class="ext"></span></a><a href="assets/출처.json">그림 출처</a></div>
+  </footer>
 </body>
 </html>

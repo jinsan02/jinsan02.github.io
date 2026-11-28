@@ -16,21 +16,34 @@ choices.forEach(button=>button.addEventListener('click',()=>{
   document.querySelector('#score-note').textContent=note;
 }));
 
-// Animate each chapter once as it enters. Its contents also work without scripting.
+// Each block rises in once as it enters: heading, then text, then picture. Content is visible without script.
 if ('IntersectionObserver' in window && Element.prototype.animate) {
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const groups = [
+    ['.section-head','h2,p'],
+    ['.case','h3,.case-meta,.case-text>p:not([class]),.metric,.case-action,.case-image'],
+    ['.more-work','h3,li'],
+    ['.honors ul','li'],
+    ['.reader-heading','h1,.lede,.folio'],
+    ['.reader .story,.reader .essay','h2,p,.finding,.evaluation,.links'],
+    ['.reader .media','figure'],
+    ['.timeline,.route-list,.profile-facts',':scope>*']
+  ];
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       observer.unobserve(entry.target);
       if (preference.matches) continue;
-      entry.target.animate([
-        {opacity:.6,transform:'translateY(12px)'},
-        {opacity:1,transform:'translateY(0)'}
-      ], {duration:440,easing:'cubic-bezier(.2,.65,.2,1)'});
+      [...entry.target.querySelectorAll(entry.target.dataset.rise)].slice(0,12).forEach((el,i)=>el.animate([
+        {opacity:0,transform:'translateY(24px)'},
+        {opacity:1,transform:'none'}
+      ], {duration:620,delay:i*75,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}));
     }
-  }, {threshold:.06});
-  document.querySelectorAll('.case,.honors li,.reader .media figure,.reader .story .finding,.reader .timeline article,.reader .route-entry').forEach(el=>observer.observe(el));
+  }, {threshold:.12});
+  for (const [root,parts] of groups) document.querySelectorAll(root).forEach(el=>{
+    if (el.closest('.flight')) return;
+    el.dataset.rise=parts;observer.observe(el);
+  });
 }
 
 // Use the reading position, including direct hash arrivals, to mark the active section.
