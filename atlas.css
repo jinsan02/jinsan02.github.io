@@ -11,7 +11,7 @@
 .identity span {font:13px var(--mono);color:var(--muted)}
 .flight {position:relative}
 .deck {position:relative;isolation:isolate;min-height:590px;height:calc(100svh - 66px);overflow:hidden;background:radial-gradient(ellipse at 78% 44%,#222a27 0%,#151917 34%,#10120f 67%)}
-.flight.live {height:calc(285svh - 66px)}
+.flight.live {height:calc(205svh - 66px)}
 .live .deck {position:sticky;top:0;height:100svh;min-height:0}
 .atlas-mast + main .deck {max-height:1160px}
 .instrument {position:absolute;inset:0;z-index:-1}

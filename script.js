@@ -30,5 +30,29 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
       ], {duration:440,easing:'cubic-bezier(.2,.65,.2,1)'});
     }
   }, {threshold:.06});
-  document.querySelectorAll('.case,.reader .media figure,.reader .story .finding,.reader .timeline article,.reader .route-entry').forEach(el=>observer.observe(el));
+  document.querySelectorAll('.case,.honors li,.reader .media figure,.reader .story .finding,.reader .timeline article,.reader .route-entry').forEach(el=>observer.observe(el));
+}
+
+// Use the reading position, including direct hash arrivals, to mark the active section.
+const chapters = [...document.querySelectorAll('.casebook[id]')];
+if (chapters.length) {
+  const nav = document.querySelector('.site-header');
+  const sectionLinks = chapters.map(el=>nav.querySelector('a[href="#'+el.id+'"]'));
+  let pending=false;
+  function markChapter() {
+    pending=false;
+    const guide=nav.offsetHeight+Math.min(150,innerHeight*.18);
+    let active=-1;
+    chapters.forEach((el,i)=>{if(el.getBoundingClientRect().top<=guide) active=i;});
+    if (innerHeight+scrollY>=document.documentElement.scrollHeight-2) active=chapters.length-1;
+    sectionLinks.forEach((link,i)=>{
+      if(i===active) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  function scheduleMark(){if(!pending){pending=true;requestAnimationFrame(markChapter);}}
+  addEventListener('scroll',scheduleMark,{passive:true});
+  addEventListener('resize',scheduleMark);
+  addEventListener('pageshow',scheduleMark);
+  markChapter();
 }

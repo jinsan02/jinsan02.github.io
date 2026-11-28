@@ -9,14 +9,14 @@
   <link rel="icon" href="assets/orbit.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="atlas.css">
-  <script defer src="assets/anime-3.2.2.min.js"></script>
+
   <script type="module" src="atlas.js"></script><script defer src="script.js"></script>
 <link rel="stylesheet" href="interface.css"></head>
 <body class="expedition">
   <a class="skip" href="#directory">자료 목록으로 건너뛰기</a>
   <header class="atlas-mast site-header">
     <a class="identity" href="index.html"><img src="assets/orbit.svg" alt="" width="26" height="26">노진산 <span>/ Jinsan Roh</span></a>
-    <nav class="key-links" aria-label="주요 메뉴"><a href="profile.html">프로필</a><a class="project-shortcut" href="#directory">프로젝트 보기</a><a href="awards.html">수상</a></nav>
+    <nav class="key-links" aria-label="주요 메뉴"><a href="profile.html">프로필</a><a class="project-shortcut" href="#directory">프로젝트 보기</a><a href="#honors">수상</a></nav>
   </header>
   <main>
     <section class="flight" aria-label="신경망 탐험">
@@ -29,11 +29,6 @@
         <div class="narrative">
           <p class="eyebrow">Jinsan Roh <i></i> AI &amp; Data</p>
           <h1><span>Neural</span><em>Atlas<span>.</span></em></h1>
-          <div class="chapter-copy">
-            <h2>모델의 응답을 어디까지 믿을 수 있을까?</h2>
-            <p>노진산의 AI 평가와 데이터 검증 기록입니다. 신경망의 층을 따라 작업을 살펴보세요.</p>
-            <div class="stage-links"><a href="profile.html">프로필</a><a href="profile.html#method">작업 방식</a></div>
-          </div>
         </div>
         <div class="flight-controls" hidden>
           <nav class="stops" aria-label="탐색할 층">
@@ -48,11 +43,17 @@
     </section>
     <section id="directory" class="casebook" aria-labelledby="index-title" tabindex="-1">
       <h2 id="index-title">프로젝트</h2>
-      <article class="case"><div><h3><a id="n-strata" href="strata.html"><b>Strata Local LLM</b></a></h3><p class="question">어떤 코딩 작업을 로컬 모델에 맡길 수 있을까?</p><p>튜닝과 분리한 과제를 버그 수정과 테스트 작성으로 나눠 비교했습니다.</p><a class="case-action" href="strata.html" aria-label="Strata Local LLM 상세 보기">자세히 보기</a></div><a class="case-image" href="strata.html" aria-label="Strata Local LLM 상세 보기"><img loading="lazy" src="assets/strata-evaluation.png" alt="작업 유형별 최종 평가 결과"></a></article>
-      <article class="case"><div><h3><a id="n-qwen" href="qwen.html"><b>Qwen LLMOps</b></a></h3><p class="question">센서 응답에 실제 입력 근거가 남아 있을까?</p><p>개발 PC에서 합성 입력으로 응답 규칙을 점검하고, 모델이 호출된 사례를 따로 검토했습니다.</p><a class="case-action" href="qwen.html" aria-label="Qwen LLMOps 상세 보기">자세히 보기</a></div><a class="case-image" href="qwen.html" aria-label="Qwen LLMOps 상세 보기"><img loading="lazy" src="assets/qwen-grafana.png" alt="합성 트래픽을 흘려 확인한 Grafana 대시보드"></a></article>
-      <article class="case"><div><h3><a id="n-chicago" href="chicago.html"><b>Chicago Food Inspections</b></a></h3><p class="question">점검 당일에 유효했던 영업허가는 무엇일까?</p><p>같은 면허번호의 발급·갱신 이력을 점검일과 대조하고 후보가 없거나 여러 개인 경우를 나눴습니다.</p><a class="case-action" href="chicago.html" aria-label="Chicago Food Inspections 상세 보기">자세히 보기</a></div><a class="case-image" href="chicago.html" aria-label="Chicago Food Inspections 상세 보기"><img loading="lazy" src="assets/chicago-erd.png" alt="팀이 설계한 시카고 데이터 통합 ERD"></a></article>
-      <nav class="more-work" aria-label="다른 작업과 분야"><h3>더 살펴보기</h3><a id="n-kotokenlab" href="kotokenlab.html">KoTokenLab</a><a id="n-darak" href="darak.html">다락큐브</a><a id="n-awards" href="awards.html">수상 기록</a><a id="n-ai" href="ai.html">AI 평가·서빙</a><a id="n-data" href="data.html">데이터 엔지니어링</a><a id="n-competition" href="awards.html#competition">대회·학술</a><a id="n-profile" href="profile.html">프로필</a><a id="n-method" href="profile.html#method">작업 방식</a></nav>
+      <article class="case"><div><h3><a id="n-strata" href="strata.html"><b>Strata Local LLM</b></a></h3><p>튜닝에 쓰지 않은 과제로 로컬 코딩 모델의 버그 수정과 테스트 작성 능력을 비교했습니다.</p><a class="case-action" href="strata.html" aria-label="Strata Local LLM 상세 보기">자세히 보기</a></div><a class="case-image" href="strata.html" aria-label="Strata Local LLM 상세 보기"><img loading="lazy" src="assets/strata-evaluation.png" alt="작업 유형별 최종 평가 결과"></a></article>
+      <article class="case"><div><h3><a id="n-qwen" href="qwen.html"><b>Qwen LLMOps</b></a></h3><p>개발 PC에서 합성 센서 입력으로 모델을 호출하고, 응답이 입력 근거와 규칙을 따르는지 검증했습니다.</p><a class="case-action" href="qwen.html" aria-label="Qwen LLMOps 상세 보기">자세히 보기</a></div><a class="case-image" href="qwen.html" aria-label="Qwen LLMOps 상세 보기"><img loading="lazy" src="assets/qwen-grafana.png" alt="합성 트래픽을 흘려 확인한 Grafana 대시보드"></a></article>
+      <article class="case"><div><h3><a id="n-chicago" href="chicago.html"><b>Chicago Food Inspections</b></a></h3><p>같은 면허번호의 발급·갱신 이력을 점검일과 대조하고 후보가 없거나 여러 개인 경우를 나눴습니다.</p><a class="case-action" href="chicago.html" aria-label="Chicago Food Inspections 상세 보기">자세히 보기</a></div><a class="case-image" href="chicago.html" aria-label="Chicago Food Inspections 상세 보기"><img loading="lazy" src="assets/chicago-erd.png" alt="팀이 설계한 시카고 데이터 통합 ERD"></a></article>
+      <nav class="more-work" aria-label="다른 프로젝트"><a id="n-kotokenlab" href="kotokenlab.html">KoTokenLab <span>한국어 토큰과 모델 품질</span></a><a id="n-darak" href="darak.html">다락큐브 <span>예약 이벤트의 기록 신뢰성</span></a></nav>
     </section>
+    <section class="casebook honors" id="honors" aria-labelledby="honor-title" tabindex="-1"><h2 id="honor-title">수상</h2><ul><li><a href="awards.html#capstone"><time datetime="2026-11-11">2026.11.11</time><span>한신 AI·SW 페스티벌 캡스톤디자인 경진대회</span><strong>은상</strong></a></li>
+<li><a href="awards.html#matter"><time datetime="2026-10-16">2026.10.16 · 결과 확인</time><span>지능형 홈(AI@Home) Matter AX Sprint 2026</span><strong>우수상 · 한국AI스마트홈산업협회장상</strong></a></li>
+<li><a href="awards.html#bridge"><time datetime="2026-08-28">2026.08.28</time><span>한일 브릿지 아이디어톤</span><strong>최우수상</strong></a></li>
+<li><a href="awards.html#agent"><time datetime="2026-08-11">2026.08.11</time><span>AI·SW중심대학 디지털 경진대회</span><strong>AI부문 후원기업상 · 팀스파르타</strong></a></li>
+<li><a href="awards.html#fall-detection"><time datetime="2026-07-03">2026.07.03</time><span>한국디지털콘텐츠학회 하계종합학술대회</span><strong>대학생 논문경진대회 동상</strong></a></li>
+<li><a href="awards.html#voice-guide"><time datetime="2025-08-18">2025.08.18</time><span>대한산업경영학회 제27회 융합학술대회</span><strong>최우수논문상</strong></a></li></ul></section>
   </main>
   <footer class="shell colophon"><span>노진산 · AI / Data Engineer</span><div class="footer-links"><a class="social-icon" href="https://github.com/jinsan02" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" width="21" height="21"><use href="assets/contact.svg#github"></use></svg></a><a class="social-icon" href="https://velog.io/@haribomalibu/posts" aria-label="Velog" title="Velog"><svg aria-hidden="true" width="21" height="21"><use href="assets/contact.svg#velog"></use></svg></a><a class="social-icon" href="mailto:jinsanroh.dev@gmail.com" aria-label="이메일 보내기" title="jinsanroh.dev@gmail.com"><svg aria-hidden="true" width="21" height="21"><use href="assets/contact.svg#mail"></use></svg></a><a href="assets/출처.json">그림 출처</a><a href="https://safe-night-557.notion.site/3cff066a406780549f81e6ff393adaa5">상세 포트폴리오</a></div></footer>
 </body>

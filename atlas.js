@@ -5,15 +5,14 @@ const controls = flight.querySelector('.flight-controls');
 const buttons = [...controls.querySelectorAll('.stops button')];
 const pause = controls.querySelector('.pause');
 const progressBar = controls.querySelector('.travel-track i');
-const copy = flight.querySelector('.chapter-copy');
 const labels = host.querySelector('.probes');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const smallHeight = matchMedia('(max-height:610px)');
 const header = document.querySelector('.atlas-mast');
 const stages = [
-  {name:'INPUT', heading:copy.querySelector('h2').textContent, summary:copy.querySelector('p').textContent, nodes:['profile','method']},
-  {name:'HIDDEN', heading:'무엇을 기준으로 검증했을까?', summary:'모델이 근거에 맞게 응답하는지, 데이터가 같은 사건을 가리키는지 살펴봤습니다.', nodes:['ai','data','competition']},
-  {name:'OUTPUT', heading:'프로젝트에서 내린 판단들', summary:'작업을 선택하면 문제를 정의한 과정과 결과, 검증에 사용한 자료가 열립니다.', nodes:['strata','qwen','kotokenlab','chicago','darak','awards']}
+  {name:'INPUT', nodes:[['프로필','profile.html'],['작업 방식','profile.html#method']]},
+  {name:'HIDDEN', nodes:[['AI 평가·서빙','ai.html'],['데이터 엔지니어링','data.html'],['대회·학술','#honors']]},
+  {name:'OUTPUT', nodes:[['Strata Local LLM','strata.html'],['Qwen LLMOps','qwen.html'],['KoTokenLab','kotokenlab.html'],['Chicago Food Inspections','chicago.html'],['다락큐브','darak.html'],['수상 기록','#honors']]}
 ];
 const chapterPositions = [0,.52,1];
 const clamp = v => Math.max(0,Math.min(1,v));
@@ -43,29 +42,17 @@ function syncScroll() {
 function showStage(next) {
   stage=next;
   const data=stages[next];
-  copy.querySelector('h2').textContent=data.heading;
-  copy.querySelector('p').textContent=data.summary;
-  const menu=copy.querySelector('.stage-links');
-  menu.replaceChildren(); labels.replaceChildren();
-  data.nodes.forEach((id,index)=>{
-    const item=document.getElementById('n-'+id);
-    const name=item.querySelector('b')?.textContent || item.textContent;
-    const link=document.createElement('a');
-    link.href=item.getAttribute('href'); link.textContent=name;
-    link.dataset.port=String(index);
-    menu.append(link);
-    const probe=link.cloneNode(true);
-    probe.className='probe'; probe.tabIndex=-1;
+  labels.replaceChildren();
+  data.nodes.forEach(([name,href],index)=>{
+    const probe=document.createElement('a');
+    probe.href=href;probe.textContent=name;probe.dataset.port=String(index);
+    probe.className='probe';
     labels.append(probe);
   });
   linkWidths=[];lastCamera='';
   scene?.select(next,-1);
   buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===next)));
   flight.querySelector('.instrument-note span').textContent=data.name;
-  if (window.anime && !motion.matches && !paused) {
-    window.anime.remove(copy);
-    window.anime({targets:copy, opacity:[.65,1],duration:250,easing:'easeOutSine'});
-  }
 }
 function pinLabels() {
   const placed=[];
@@ -74,7 +61,7 @@ function pinLabels() {
   if(!linkWidths.length) linkWidths=[...labels.children].map(link=>link.offsetWidth);
   for (const [i,link] of [...labels.children].entries()) {
     const p=scene.project(stage,i);
-    // When a label would cover text or a neighbour, its peer link remains in the chapter.
+    // Hide overlapping labels; the portfolio sections remain available below the scene.
     const w=linkWidths[i];
     const inside=p.visible && p.x+left>w/2+8 && p.x+left<document.documentElement.clientWidth-w/2-8 &&
       p.x>w/2 && p.x<hostWidth-w/2 &&
@@ -120,7 +107,6 @@ function stopScene() {
   frame=0; scene?.dispose(); scene=null;
   controls.hidden=true;labels.replaceChildren();
   flight.classList.remove('live');host.classList.remove('has-gl');
-  showStage(0);labels.replaceChildren();
 }
 
 async function startScene() {
@@ -152,15 +138,13 @@ async function startScene() {
     targetY=1-2*(event.clientY-rect.top)/rect.height;invalidate();
   });
   host.addEventListener('pointerleave',()=>{targetX=targetY=0;invalidate();});
-  for(const list of [labels,copy.querySelector('.stage-links')]) {
-    for(const eventName of ['pointerover','focusin','pointerout','focusout']) {
-      list.addEventListener(eventName,event=>{
+  for(const eventName of ['pointerover','focusin','pointerout','focusout']) {
+      labels.addEventListener(eventName,event=>{
         const entering=eventName==='pointerover' || eventName==='focusin';
         const link=(entering ? event.target : event.relatedTarget)?.closest?.('[data-port]');
         scene?.select(stage,link ? Number(link.dataset.port) : -1);
         invalidate();
       });
-    }
   }
   host.querySelector('canvas').addEventListener('webglcontextlost',stopScene,{once:true});
   addEventListener('scroll',syncScroll,{passive:true});
