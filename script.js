@@ -15,3 +15,20 @@ choices.forEach(button=>button.addEventListener('click',()=>{
   document.querySelector('#bar').style.width=ratio*100+'%';
   document.querySelector('#score-note').textContent=note;
 }));
+
+// Animate each chapter once as it enters. Its contents also work without scripting.
+if ('IntersectionObserver' in window && Element.prototype.animate) {
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      if (preference.matches) continue;
+      entry.target.animate([
+        {opacity:.6,transform:'translateY(12px)'},
+        {opacity:1,transform:'translateY(0)'}
+      ], {duration:440,easing:'cubic-bezier(.2,.65,.2,1)'});
+    }
+  }, {threshold:.06});
+  document.querySelectorAll('.case,.reader .media figure,.reader .story .finding,.reader .timeline article,.reader .route-entry').forEach(el=>observer.observe(el));
+}

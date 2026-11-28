@@ -119,23 +119,6 @@ figcaption {margin-top:8px}
 .route-entry div {flex:1}.route-entry p {margin-top:5px}
 .timeline article {display:grid;grid-template-columns:185px 1fr;gap:24px;border-bottom:1px solid var(--rule);padding:22px 0}
 .timeline article:first-child {padding-top:0}.timeline h2 {margin-block:4px}.timeline .stamp {color:var(--award)}
-@supports (view-transition-name: none) {
-  @view-transition {navigation:auto}
-  ::view-transition-old(root),::view-transition-new(root) {animation-duration:160ms}
-}
-@media(prefers-reduced-motion:no-preference) {
-#n-strata .caption b, .reader[data-page="strata"] .reader-heading h1 {view-transition-name:atlas-strata}
-#n-qwen .caption b, .reader[data-page="qwen"] .reader-heading h1 {view-transition-name:atlas-qwen}
-#n-kotokenlab .caption b, .reader[data-page="kotokenlab"] .reader-heading h1 {view-transition-name:atlas-kotokenlab}
-#n-chicago .caption b, .reader[data-page="chicago"] .reader-heading h1 {view-transition-name:atlas-chicago}
-#n-darak .caption b, .reader[data-page="darak"] .reader-heading h1 {view-transition-name:atlas-darak}
-#n-awards .caption b, .reader[data-page="awards"] .reader-heading h1 {view-transition-name:atlas-awards}
-#n-profile .caption b, .reader[data-page="profile"] .reader-heading h1 {view-transition-name:atlas-profile}
-#n-ai .caption b, .reader[data-page="ai"] .reader-heading h1 {view-transition-name:atlas-ai}
-#n-data .caption b, .reader[data-page="data"] .reader-heading h1 {view-transition-name:atlas-data}
-  #n-method .caption b, #method h2 {view-transition-name:atlas-method}
-  ::view-transition-group(*) {animation-duration:300ms;animation-timing-function:cubic-bezier(.22,.75,.25,1)}
-}
 @media(prefers-reduced-motion:no-preference) {
   .bundle,.bead {transition:opacity .19s linear,box-shadow .19s ease-out}
 }
