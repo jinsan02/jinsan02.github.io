@@ -19,6 +19,30 @@ function enableAtlas(map) {
   let frame = 0;
   let introPlayed = false;
   let lastLayout = '';
+  const journey = map.closest('.journey');
+  const caption = journey.querySelector('.scroll-caption');
+  const captions = ['소개 · 아래로 스크롤해 분야를 살펴보세요.', '분야 · 두 소개 노드에서 세 분야로 신호가 이어집니다.', '작업 기록 · 노드를 눌러 프로젝트나 수상 내역을 여세요.'];
+  let scrollFrame = 0;
+  function updateJourney() {
+    scrollFrame = 0;
+    const enabled = !motion.matches && !map.hidden && innerHeight >= 620;
+    journey.classList.toggle('scroll-enabled', enabled);
+    caption.hidden = !enabled;
+    if (!enabled) { delete map.dataset.stage; return; }
+    const distance = Math.max(1, journey.offsetHeight - journey.firstElementChild.offsetHeight);
+    const progress = Math.max(0, -journey.getBoundingClientRect().top / distance);
+    const stage = progress < .18 ? 0 : progress < .59 ? 1 : 2;
+    if (map.dataset.stage === String(stage)) return;
+    map.dataset.stage = String(stage);
+    caption.textContent = captions[stage];
+    if (!selected) {
+      stopSignals();
+      if (stage > 0) playSignals(bundles.filter(edge => edge.input === (stage === 1)));
+    }
+  }
+  function queueJourney() {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(updateJourney);
+  }
 
   function element(tag, attrs) {
     const item = document.createElementNS(ns, tag);
@@ -59,7 +83,7 @@ function enableAtlas(map) {
     bundles = edges.map(edge => {
       const a = centers.get(edge.start), b = centers.get(edge.end);
       const color = tones[edge.field];
-      const group = element('g', { class:'bundle', fill:'none', stroke:color });
+      const group = element('g', { class:'bundle '+(edge.input?'upstream':'downstream'), fill:'none', stroke:color });
       const center = fibrePath(a,b,0,0);
       const spread = Math.min(34, Math.max(6, (b.x-a.x)*.115));
       group.append(element('path', { d:center, 'stroke-width':spread*1.15, opacity:'.028' }));
@@ -144,6 +168,7 @@ function enableAtlas(map) {
   function changeView(mode) {
     const list=mode==='list';
     stopSignals(); map.hidden=list; directory.hidden=!list;
+    updateJourney();
     syncReplay();
     switcher.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.view===mode)));
     if (!list) schedulePaint();
@@ -154,6 +179,10 @@ function enableAtlas(map) {
   replay.addEventListener('click',()=>{highlight('',false);stopSignals();playSignals(bundles);});
   syncReplay();
   motion.addEventListener('change',()=>{stopSignals();syncReplay();});
+  motion.addEventListener('change',queueJourney);
+  window.addEventListener('scroll',queueJourney,{passive:true});
+  window.addEventListener('resize',queueJourney);
+  updateJourney();
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSignals();});
   if (window.ResizeObserver) new ResizeObserver(schedulePaint).observe(map);
   window.addEventListener('resize',schedulePaint);

@@ -185,8 +185,23 @@ figcaption {margin-top:8px}
   .map-name {gap:4px;font-size:13px}.map-name img {display:none}
 }
 @media print {
+  .journey.scroll-enabled {padding-bottom:0}
   body {background:white!important;color:#10131a!important;color-scheme:light}
   .mast,.colophon,.reader-end,.back,.view-switch {display:none!important}
   .reader :is(p,a,small,figcaption),.folio {color:#222!important}
   .finding,.evaluation {background:#eee}
+}
+.scroll-caption {padding:9px 0;color:var(--muted);font-size:14px}
+@media screen and (prefers-reduced-motion:no-preference) and (min-height:620px) {
+  .journey.scroll-enabled {padding-bottom:80svh}
+  .scroll-enabled .journey-panel {position:sticky;top:0;background:var(--night)}
+  .scroll-enabled .network {height:clamp(475px,65svh,630px)}
+  .network[data-stage] .bead {transition:filter .32s,box-shadow .32s}
+  .network[data-stage="0"] :is(.layer-1,.layer-2) .neuron:not(.lit) .bead,
+  .network[data-stage="1"] .layer-2 .neuron:not(.lit) .bead,
+  .network[data-stage="2"] .layer-0 .neuron:not(.lit) .bead {filter:grayscale(.9) brightness(.48)}
+  .network[data-stage="0"] .bundle:not(.selected),
+  .network[data-stage="1"] .downstream:not(.selected),
+  .network[data-stage="2"] .upstream:not(.selected) {opacity:.23}
+  .network[data-stage="0"] .layer-0 .bead,.network[data-stage="1"] .layer-1 .bead,.network[data-stage="2"] .layer-2 .bead {box-shadow:0 0 20px var(--tone)}
 }
