@@ -1,0 +1,31 @@
+{
+  "heads": {
+    "jinsan02/jinsan02": "503e064cd1b4ff3f1c04e918c5a754ed181e0ae6",
+    "jinsan02/strata-local-llm": "fed5bd76cb9cfe2dee39d3af6f2eececca5d3b40",
+    "jinsan02/qwen-llmops": "4c54f2520710b1a0a25d6de14823a712a22c6d12",
+    "jinsan02/kotokenlab": "dde6471bbf97a98561a50ce9e8b96f63b1c14b00",
+    "encore-ai-campus/mlo-03-p2-team2": "3dda0235c429b13892ba135df3f42f8eeca4e6cb"
+  },
+  "assets": [
+    {
+      "file": "strata-architecture.png",
+      "url": "https://github.com/jinsan02/strata-local-llm/blob/fed5bd76cb9cfe2dee39d3af6f2eececca5d3b40/reports/figures/diagrams/01_architecture.png",
+      "sha256": "e4c5799dfb8529224104772c00b1ee66a708ce56a519d2d1b1eb099fbec172b7"
+    },
+    {
+      "file": "strata-evaluation.png",
+      "url": "https://github.com/jinsan02/strata-local-llm/blob/fed5bd76cb9cfe2dee39d3af6f2eececca5d3b40/reports/figures/07_f1_by_type.png",
+      "sha256": "2cf91bfe0f79d19bf73c6611313fb90fbe64c1a1b33336761fc80ed4d42d03ff"
+    },
+    {
+      "file": "chicago-erd.png",
+      "url": "https://github.com/encore-ai-campus/mlo-03-p2-team2/blob/3dda0235c429b13892ba135df3f42f8eeca4e6cb/docs/chicago_food_gold_erd.png",
+      "sha256": "ff0fc2ecde9c39570deb2300e641e7cbe3298d46fa617b5fb0d56ffd9df410c5"
+    },
+    {
+      "file": "qwen-grafana.png",
+      "url": "https://github.com/jinsan02/qwen-llmops/blob/4c54f2520710b1a0a25d6de14823a712a22c6d12/docs/img/grafana_m5_llmops_20260925.png",
+      "sha256": "d1aae96d867c4d0a703902e333fee22f42ee216b79a056c1f48c6823394db3de"
+    }
+  ]
+}
