@@ -8,11 +8,12 @@ const progressBar = controls.querySelector('.travel-track i');
 const labels = host.querySelector('.probes');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const smallHeight = matchMedia('(max-height:610px)');
+const narrow = matchMedia('(max-width:760px)');
 const header = document.querySelector('.atlas-mast');
 const stages = [
   {name:'INPUT', nodes:[['프로필','profile.html'],['작업 방식','profile.html#method']]},
-  {name:'HIDDEN', nodes:[['AI 평가·서빙','ai.html'],['데이터 엔지니어링','data.html'],['대회·학술','#honors']]},
-  {name:'OUTPUT', nodes:[['Strata Local LLM','strata.html'],['AI Agent 행동 예측','agent.html'],['Qwen LLMOps','qwen.html'],['KoTokenLab','kotokenlab.html'],['Chicago Food Inspections','chicago.html'],['다락큐브','darak.html']]}
+  {name:'HIDDEN', nodes:[['ML 프로젝트','#ml'],['DE 프로젝트','#de'],['대회·학술','#honors']]},
+  {name:'OUTPUT', nodes:[['Strata Local LLM','https://github.com/jinsan02/strata-local-llm'],['AI Agent 행동 예측','https://github.com/jinsan02/2026-ai-sw-digital-competition-ai-track'],['Qwen LLMOps','https://github.com/jinsan02/qwen-llmops'],['KoTokenLab','https://github.com/jinsan02/kotokenlab'],['Chicago Food Inspections','https://github.com/encore-ai-campus/mlo-03-p2-team2'],['다락큐브','https://github.com/encore-ai-campus/mlo-03-p1-team4']]}
 ];
 const chapterPositions = [0,.52,1];
 const clamp = v => Math.max(0,Math.min(1,v));
@@ -21,7 +22,8 @@ let mouseX=0, mouseY=0, targetX=0, targetY=0;
 let viewHeight=0, travel=0, start=0;
 let hostWidth=0, linkWidths=[], lastCamera='';
 
-function scrollFlight() {return !motion.matches && !smallHeight.matches;}
+// Phones get no pinned scroll: the layers change only from the buttons, so a flick never skips past them.
+function scrollFlight() {return !motion.matches && !smallHeight.matches && !narrow.matches;}
 function invalidate() {
   if (!frame && !document.hidden && visible) frame=requestAnimationFrame(render);
 }
@@ -150,6 +152,7 @@ async function startScene() {
   addEventListener('resize',syncSize);
   motion.addEventListener('change',syncMotion);
   smallHeight.addEventListener('change',syncSize);
+  narrow.addEventListener('change',syncSize);
   document.addEventListener('visibilitychange',()=>{previous=0;invalidate();});
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;previous=0;invalidate();

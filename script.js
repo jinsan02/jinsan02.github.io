@@ -21,8 +21,7 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   const groups = [
     ['.section-head','h2,p'],
-    ['.case','h3,.case-meta,.case-text>p:not([class]),.metric,.case-action,.case-image'],
-    ['.more-work','h3,li'],
+    ['.track-group','h3,.cards>li'],
     ['.honors ul','li'],
     ['.reader-heading','h1,.lede,.folio'],
     ['.reader .story,.reader .essay','h2,p,.finding,.evaluation,.links'],
