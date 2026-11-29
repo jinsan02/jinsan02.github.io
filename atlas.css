@@ -116,3 +116,15 @@ div.card {cursor:default}
   .button,.probe,.honors li a,.text-link,.flight-controls button {transition:background-color .18s,color .18s,text-decoration-color .18s}
 }
 @media print {.flight {display:none}}
+
+#project-preview{box-sizing:border-box;width:min(26rem,calc(100% - 2rem));max-height:80dvh;margin:auto;padding:1.4rem;border:1px solid #586253;border-radius:16px;background:#1b211c;color:#f1f2e8;box-shadow:0 18px 64px #0006;overflow:auto}
+#project-preview::backdrop{background:#11170f77}
+#project-preview header,#project-preview nav{display:flex;align-items:center;gap:.75rem}
+#project-preview header{justify-content:space-between}
+#project-preview h2{margin:0;font-size:1.35rem;line-height:1.25}
+#project-preview button{width:44px;height:44px;border:0;border-radius:50%;background:#313a31;color:inherit;font-size:1.5rem;cursor:pointer}
+#project-preview p{line-height:1.55;margin:.75rem 0;word-break:keep-all}
+#project-preview .preview-result{color:#c6d4bf;font-size:.92rem}
+#project-preview nav{flex-wrap:wrap;border-top:1px solid #495247;margin-top:1rem;padding-top:.45rem}
+#project-preview nav a{display:inline-flex;align-items:center;min-height:44px;color:#c6eac6;text-underline-offset:.24em}
+@media(prefers-reduced-motion:no-preference){#project-preview[open]{animation:preview-in .16s ease-out}@keyframes preview-in{from{opacity:0;transform:translateY(5px)}}}
