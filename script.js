@@ -68,37 +68,3 @@ if (chapters.length) {
   addEventListener('pageshow',scheduleMark);
   markChapter();
 }
-
-const preview = document.querySelector('#project-preview');
-if (preview && typeof preview.showModal === 'function') {
-  const evidence = {
-    'strata.html': ['strata-local-llm', 'F1-최종-평가', '과제별 평가 결과'],
-    'qwen.html': ['qwen-llmops', 'Portfolio-Guide#데이터-흐름', 'Redis 피드백 흐름'],
-    'kotokenlab.html': ['kotokenlab', 'Portfolio-Guide#검증-결과와-범위', '토큰 감소와 품질 차이']
-  };
-  let trigger;
-  for (const card of document.querySelectorAll('#directory a.card')) {
-    card.setAttribute('aria-haspopup', 'dialog');
-    card.querySelector('.go').textContent = '요약 보기';
-    card.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      trigger = card;
-      const item = evidence[card.getAttribute('href')];
-      const repo = item ? 'https://github.com/jinsan02/' + item[0] : card.href;
-      const guide = preview.querySelector('.preview-guide');
-      guide.href = repo + '/wiki/' + (item ? item[1] : repo.includes('encore-ai-campus') ? '' : 'Portfolio-Guide');
-      guide.textContent = (item ? item[2] : '프로젝트 Wiki') + ' ↗';
-      preview.querySelector('.preview-repo').href = repo;
-      preview.querySelector('h2').textContent = card.querySelector('.card-title').textContent;
-      preview.querySelector('#preview-summary').textContent = card.querySelector('.card-text').textContent;
-      preview.querySelector('.preview-result').textContent = card.querySelector('.hook').textContent + ' · ' + card.querySelector('.hook-note').textContent;
-      preview.showModal();
-    });
-  }
-  preview.addEventListener('click', event => {
-    const box = preview.getBoundingClientRect();
-    if (event.target === preview && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) preview.close();
-  });
-  preview.addEventListener('close', () => trigger?.focus({preventScroll:true}));
-}

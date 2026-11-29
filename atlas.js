@@ -13,7 +13,7 @@ const header = document.querySelector('.atlas-mast');
 const stages = [
   {name:'INPUT', nodes:[['프로필','profile.html'],['작업 방식','profile.html#method']]},
   {name:'HIDDEN', nodes:[['ML 프로젝트','#ml'],['DE 프로젝트','#de'],['대회·학술','#honors']]},
-  {name:'OUTPUT', nodes:[['Strata Local LLM','https://github.com/jinsan02/strata-local-llm'],['AI Agent 행동 예측','https://github.com/jinsan02/2026-ai-sw-digital-competition-ai-track'],['Qwen LLMOps','https://github.com/jinsan02/qwen-llmops'],['KoTokenLab','https://github.com/jinsan02/kotokenlab'],['Chicago Food Inspections','https://github.com/encore-ai-campus/mlo-03-p2-team2'],['다락큐브','https://github.com/encore-ai-campus/mlo-03-p1-team4']]}
+  {name:'OUTPUT', nodes:[['Strata Local LLM','https://github.com/jinsan02/strata-local-llm#readme'],['AI Agent 행동 예측','https://github.com/jinsan02/2026-ai-sw-digital-competition-ai-track#readme'],['Qwen LLMOps','https://github.com/jinsan02/qwen-llmops#readme'],['KoTokenLab','https://github.com/jinsan02/kotokenlab#readme'],['Chicago Food Inspections','https://github.com/encore-ai-campus/mlo-03-p2-team2#readme'],['다락큐브','https://github.com/encore-ai-campus/mlo-03-p1-team4#readme']]}
 ];
 const chapterPositions = [0,.52,1];
 const clamp = v => Math.max(0,Math.min(1,v));
