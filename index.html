@@ -53,78 +53,61 @@
     <section id="directory" class="casebook" aria-labelledby="index-title" tabindex="-1">
       <div class="section-head">
         <h2 id="index-title">프로젝트</h2>
-        <p>숫자 하나와 키워드로 정리했습니다. 카드를 누르면 GitHub 저장소에서 과정과 근거를 볼 수 있습니다.</p>
+        <p>카드를 선택하면 프로젝트의 구현 과정과 검증 근거를 볼 수 있습니다.</p>
       </div>
 
-      <div class="track-group" id="ml" aria-labelledby="ml-title">
-        <h3 id="ml-title">ML <span>모델 평가·서빙</span></h3>
-        <ul class="cards">
-          <li><a class="card" href="https://github.com/jinsan02/strata-local-llm">
+      <div class="track-group" id="featured"><h3>대표 프로젝트</h3><ul class="cards"><li><a class="card" href="strata.html">
             <b class="card-title">Strata Local LLM</b>
             <strong class="hook">68/90회</strong>
             <span class="hook-note">튜닝과 분리한 30과제 × 3회 통과</span>
             <span class="card-text">16GB GPU 로컬 코딩 모델에 맡길 작업을 별도 평가로 정했습니다.</span>
             <span class="chips"><i>로컬 LLM</i><i>평가 설계</i><i>작업 위임</i></span>
-            <span class="card-foot"><span class="card-meta">개인 · 2026.11</span><span class="go">GitHub</span></span></a></li>
-          <li><a class="card" href="https://github.com/jinsan02/2026-ai-sw-digital-competition-ai-track">
-            <b class="card-title">AI Agent 행동 예측</b>
-            <strong class="hook">9위/269팀</strong>
-            <span class="hook-note">예선 8위로 본선 진출 · 후원기업상</span>
-            <span class="card-text">1GB·10분 제한에서 팀 Macro-F1을 0.4358 → 0.7977로 올렸습니다.</span>
-            <span class="chips"><i>앙상블</i><i>INT4</i><i>추론 최적화</i></span>
-            <span class="card-foot"><span class="card-meta">4인 팀장 · 2026.08</span><span class="go">GitHub</span></span></a></li>
-          <li><a class="card" href="https://github.com/jinsan02/kotokenlab">
-            <b class="card-title">KoTokenLab</b>
-            <strong class="hook">−30.2%</strong>
-            <span class="hook-note">토큰 수 감소 · 한국어 BPB는 37.8% 악화</span>
-            <span class="card-text">한국어 어휘 치환이 압축과 품질에 주는 영향을 따로 판정했습니다.</span>
-            <span class="chips"><i>Tokenizer</i><i>CPT</i><i>BPB</i></span>
-            <span class="card-foot"><span class="card-meta">개인 연구 · 2026.08–10</span><span class="go">GitHub</span></span></a></li>
-          <li><a class="card" href="https://github.com/jinsan02/qwen-llmops">
-            <b class="card-title">Qwen LLMOps</b>
-            <strong class="hook">317/328건</strong>
-            <span class="hook-note">strict 0.966 · grounded 0.985 · 합성 평가</span>
-            <span class="card-text">센서 위험을 설명하는 모델을 평가하고 FastAPI·Redis로 서빙했습니다.</span>
-            <span class="chips"><i>Q5_K_M</i><i>FastAPI</i><i>CI/CD</i></span>
-            <span class="card-foot"><span class="card-meta">개인 · 2026.06–</span><span class="go">GitHub</span></span></a></li>
-        </ul>
-      </div>
-
-      <div class="track-group" id="de" aria-labelledby="de-title">
-        <h3 id="de-title">DE <span>데이터 연결·기록</span></h3>
-        <ul class="cards">
-          <li><a class="card" href="https://github.com/encore-ai-campus/mlo-03-p2-team2">
+            <span class="card-foot"><span class="card-meta">개인 · 2026.11</span><span class="go">상세 보기</span></span></a></li><li><a class="card" href="https://github.com/encore-ai-campus/mlo-03-p2-team2">
             <b class="card-title">Chicago Food Inspections</b>
             <strong class="hook">318,552건</strong>
             <span class="hook-note">원천 교체 뒤에도 기존 매칭 결과 유지</span>
             <span class="card-text">점검일에 유효했던 영업 인허가를 찾는 매칭을 맡았습니다.</span>
             <span class="chips"><i>데이터 매칭</i><i>대사</i><i>Parquet</i></span>
-            <span class="card-foot"><span class="card-meta">5인 팀 · 2026.11</span><span class="go">GitHub</span></span></a></li>
-          <li><a class="card" href="https://github.com/encore-ai-campus/mlo-03-p1-team4">
+            <span class="card-foot"><span class="card-meta">5인 팀 · 2026.11</span><span class="go">GitHub</span></span></a></li><li><a class="card" href="qwen.html">
+            <b class="card-title">Qwen LLMOps</b>
+            <strong class="hook">317/328건</strong>
+            <span class="hook-note">strict 0.966 · grounded 0.985 · 합성 평가</span>
+            <span class="card-text">센서 위험을 설명하는 모델을 평가하고 FastAPI·Redis로 서빙했습니다.</span>
+            <span class="chips"><i>Q5_K_M</i><i>FastAPI</i><i>CI/CD</i></span>
+            <span class="card-foot"><span class="card-meta">개인 · 2026.06–</span><span class="go">상세 보기</span></span></a></li></ul></div>
+<div class="track-group" id="ml"><h3>다른 프로젝트 · ML</h3><ul class="cards"><li><a class="card" href="https://github.com/jinsan02/2026-ai-sw-digital-competition-ai-track">
+            <b class="card-title">AI Agent 행동 예측</b>
+            <strong class="hook">9위/269팀</strong>
+            <span class="hook-note">예선 8위로 본선 진출 · 후원기업상</span>
+            <span class="card-text">1GB 안에 세 모델을 담기 위해 주 모델은 INT8, 보조 모델은 INT4로 저장했습니다.</span>
+            <span class="chips"><i>앙상블</i><i>INT4</i><i>추론 최적화</i></span>
+            <span class="card-foot"><span class="card-meta">4인 팀장 · 2026.08</span><span class="go">GitHub</span></span></a></li><li><a class="card" href="kotokenlab.html">
+            <b class="card-title">KoTokenLab</b>
+            <strong class="hook">−30.2%</strong>
+            <span class="hook-note">토큰 수 감소 · 한국어 BPB는 37.8% 악화</span>
+            <span class="card-text">한국어 어휘 치환이 압축과 품질에 주는 영향을 따로 판정했습니다.</span>
+            <span class="chips"><i>Tokenizer</i><i>CPT</i><i>BPB</i></span>
+            <span class="card-foot"><span class="card-meta">개인 연구 · 2026.08–10</span><span class="go">상세 보기</span></span></a></li></ul></div>
+<div class="track-group" id="de"><h3>다른 프로젝트 · 데이터와 시스템</h3><ul class="cards"><li><a class="card" href="https://github.com/encore-ai-campus/mlo-03-p1-team4">
             <b class="card-title">다락큐브</b>
             <strong class="hook">19,106건</strong>
             <span class="hook-note">파일·MongoDB 기록 일치 · p95 816ms는 목표 초과</span>
             <span class="card-text">예약 이벤트 기록이 끊긴 단계를 계측하고 잠금을 경로별로 나눴습니다.</span>
             <span class="chips"><i>이벤트 로그</i><i>MongoDB</i><i>회귀 검사</i></span>
-            <span class="card-foot"><span class="card-meta">팀 프로젝트 · 2026.11</span><span class="go">GitHub</span></span></a></li>
-          <li><a class="card" href="https://github.com/jinsan02/gonogo-aihome">
+            <span class="card-foot"><span class="card-meta">팀 프로젝트 · 2026.11</span><span class="go">GitHub</span></span></a></li><li><a class="card" href="https://github.com/jinsan02/gonogo-aihome">
             <b class="card-title">Go/No-Go</b>
             <strong class="hook">우수상</strong>
             <span class="hook-note">Matter AX Sprint 2026 · 출처 대조 CASE 90/90</span>
             <span class="card-text">반복되는 Matter 자동화를 Pi 허브와 Safety Gate로 중재했습니다.</span>
             <span class="chips"><i>Raspberry Pi</i><i>SQLite</i><i>로컬 LLM</i></span>
-            <span class="card-foot"><span class="card-meta">팀 · 2026.10</span><span class="go">GitHub</span></span></a></li>
-          <li><a class="card" href="https://github.com/jinsan02/safewave-ai-ambient-monitoring">
+            <span class="card-foot"><span class="card-meta">팀 · 2026.10</span><span class="go">GitHub</span></span></a></li><li><a class="card" href="https://github.com/jinsan02/safewave-ai-ambient-monitoring">
             <b class="card-title">SafeWave</b>
             <strong class="hook">동상</strong>
             <span class="hook-note">한국디지털콘텐츠학회 대학생 논문경진대회</span>
             <span class="card-text">센서 데이터를 Redis Streams로 잇고 패킷 간격이 벌어지면 버퍼를 초기화했습니다.</span>
             <span class="chips"><i>Redis Streams</i><i>WiFi CSI</i><i>엣지 AI</i></span>
-            <span class="card-foot"><span class="card-meta">4인 캡스톤 · 2026</span><span class="go">GitHub</span></span></a></li>
-        </ul>
-      </div>
-      <p class="more-note">AI Door, LG Aimers 등 다른 작업은 <a href="https://github.com/jinsan02">GitHub 프로필<span class="ext"></span></a>에 있습니다.</p>
-    </section>
+            <span class="card-foot"><span class="card-meta">4인 캡스톤 · 2026</span><span class="go">GitHub</span></span></a></li></ul></div>
+</section>
 
     <section class="casebook honors" id="honors" aria-labelledby="honor-title" tabindex="-1">
       <div class="section-head">
