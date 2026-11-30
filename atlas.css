@@ -31,6 +31,7 @@
 .flight-controls {position:absolute;bottom:clamp(16px,5vh,56px);left:var(--gutter);right:var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px}
 .stops {display:flex;align-items:center;gap:clamp(10px,2.6vw,44px)}
 .flight-controls button {appearance:none;min-height:44px;padding:4px 0;border:0;background:none;color:var(--soft);font:600 16px/1.2 var(--sans)}
+.stops button {min-width:44px}
 .stops button span {margin-left:4px;font-weight:400}
 .stops button[aria-pressed=true] {color:var(--amber);text-decoration:underline;text-underline-offset:7px}
 .stops button:is(:hover,:focus-visible) {color:var(--ink)}
@@ -118,7 +119,7 @@ div.card {cursor:default}
 @media print {.flight {display:none}}
 
 /* All project cards share six content rows and one optional evidence row. */
-.casebook .cards {grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--panel-gap);row-gap:0}
+.casebook .cards {grid-template-columns:repeat(auto-fill,minmax(min(100%,max(320px,calc((100% - 2 * var(--panel-gap)) / 3))),1fr));column-gap:var(--panel-gap);row-gap:0}
 .casebook .cards li {display:grid;grid-row:span 7;grid-template-rows:subgrid;background:var(--surface);margin-bottom:12px}
 .casebook .card {display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;min-height:0}
 .casebook .card > * {align-self:start}
@@ -129,9 +130,6 @@ div.card {cursor:default}
 .casebook a.card:hover {transform:none}
 .evidence-link {display:flex;align-items:center;min-height:44px;padding:6px var(--panel-pad);color:var(--ink);border-top:1px solid var(--surface-2);font-size:.88rem;text-underline-offset:.22em}
 .evidence-link:is(:hover,:focus-visible) {background:var(--surface-2)}
-@media (min-width:761px) and (max-width:999px) {
-  .casebook .cards {grid-template-columns:repeat(2,minmax(0,1fr))}
-}
 @media (max-width:760px) {
   .casebook .cards {display:grid;grid-template-columns:none;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:84%}
   .casebook .cards li {margin-bottom:0}
@@ -144,3 +142,25 @@ div.card {cursor:default}
 .honors .hook-note {grid-row:3}
 .honors .card-text {grid-row:4}
 .honors .card-foot {grid-row:5}
+
+.output-links {display:none}
+@media (max-width:760px), (orientation:landscape) and (max-height:500px) {
+  .flight:is([data-stage="OUTPUT"],:not(.live)) .output-links {
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,144px),1fr));
+    gap:8px;padding:12px var(--gutter);background:var(--ground)
+  }
+  .output-links a {display:flex;align-items:center;min-height:44px;padding:8px 12px;background:var(--surface);color:var(--jade);font:600 15px/1.4 var(--sans);text-underline-offset:3px}
+  .output-links a:is(:hover,:focus-visible) {background:var(--surface-2)}
+  .flight[data-stage="OUTPUT"] .probes {display:none}
+}
+@media (orientation:landscape) and (max-height:500px) {
+  .flight .deck {position:relative;top:0;height:auto;min-height:0;max-height:none;padding:12px var(--gutter) 8px}
+  .flight .narrative {position:relative;inset:auto;transform:none;width:64%}
+  .narrative h1 {font-size:clamp(32px,5vw,54px);line-height:1;margin-bottom:8px}
+  .narrative h1 > span,.narrative h1 em {display:inline}
+  .narrative h1 em {margin-left:.14em}
+  .narrative .intro {font-size:16px;line-height:1.45}
+  .hero-actions {gap:4px 12px;margin-top:8px}
+  .flight .volume {inset:0 0 52px 66%;mask-image:none}
+  .flight .flight-controls {position:relative;inset:auto;margin-top:8px;padding-bottom:4px}
+}

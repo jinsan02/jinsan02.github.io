@@ -15,6 +15,13 @@ const stages = [
   {name:'HIDDEN', nodes:[['ML 프로젝트','#ml'],['DE 프로젝트','#de'],['대회·학술','#honors']]},
   {name:'OUTPUT', nodes:[['Strata Local LLM','https://github.com/jinsan02/strata-local-llm#readme'],['AI Agent 행동 예측','https://github.com/jinsan02/2026-ai-sw-digital-competition-ai-track#readme'],['Qwen LLMOps','https://github.com/jinsan02/qwen-llmops#readme'],['KoTokenLab','https://github.com/jinsan02/kotokenlab#readme'],['Chicago Food Inspections','https://github.com/encore-ai-campus/mlo-03-p2-team2#readme'],['다락큐브','https://github.com/encore-ai-campus/mlo-03-p1-team4#readme']]}
 ];
+const outputLinks = flight.querySelector('.output-links');
+for (const [name, href] of stages[2].nodes) {
+  const link = document.createElement('a');
+  link.href = href;
+  link.textContent = name;
+  outputLinks.append(link);
+}
 const chapterPositions = [0,.52,1];
 const clamp = v => Math.max(0,Math.min(1,v));
 let scene, stage=-1, progress=0, paused=false, frame=0, visible=true, previous=0, time=0;
@@ -44,6 +51,7 @@ function syncScroll() {
 function showStage(next) {
   stage=next;
   const data=stages[next];
+  flight.dataset.stage=data.name;
   labels.replaceChildren();
   data.nodes.forEach(([name,href],index)=>{
     const probe=document.createElement('a');
