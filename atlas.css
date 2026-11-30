@@ -14,7 +14,7 @@
 .probe:is(:hover,:focus-visible) {background:var(--amber);color:#1b160f}
 .probe:is(:hover,:focus-visible)::before {background:#1b160f}
 
-.narrative {position:absolute;left:var(--edge);top:47%;transform:translateY(-50%);width:min(40vw,560px);pointer-events:none}
+.narrative {position:absolute;left:var(--gutter);top:47%;transform:translateY(-50%);width:min(40vw,560px);pointer-events:none}
 .narrative :is(a,p) {pointer-events:auto}
 .narrative h1 {margin:0 0 30px;font:550 clamp(80px,9.2vw,164px)/.84 var(--sans);letter-spacing:-.065em}
 .narrative h1 > span,.narrative h1 em {display:block}
@@ -28,7 +28,7 @@
 .text-link {display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-color:#ffffff55}
 .text-link:is(:hover,:focus-visible) {color:var(--jade);text-decoration-color:currentColor}
 
-.flight-controls {position:absolute;bottom:clamp(16px,5vh,56px);left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px}
+.flight-controls {position:absolute;bottom:clamp(16px,5vh,56px);left:var(--gutter);right:var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px}
 .stops {display:flex;align-items:center;gap:clamp(10px,2.6vw,44px)}
 .flight-controls button {appearance:none;min-height:44px;padding:4px 0;border:0;background:none;color:var(--soft);font:600 16px/1.2 var(--sans)}
 .stops button span {margin-left:4px;font-weight:400}
@@ -40,19 +40,19 @@
 .travel-track {position:absolute;bottom:0;width:100%;height:3px;background:var(--surface-2)}
 .travel-track i {display:block;width:100%;height:100%;background:var(--amber);transform-origin:left;transform:scaleX(.02)}
 
-.casebook {max-width:var(--wide);margin:0 auto;padding:clamp(88px,11vw,180px) var(--edge) 0;scroll-margin-top:64px}
+.casebook {max-width:var(--wide);margin:0 auto;padding:var(--section-space) var(--edge) 0;scroll-margin-top:64px}
 .casebook:focus {outline:none}
-.section-head {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:20px clamp(24px,6vw,96px);margin-bottom:clamp(24px,4vw,56px)}
-.section-head h2 {font:550 clamp(48px,6.4vw,104px)/1 var(--sans);letter-spacing:-.055em}
+.section-head {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:20px clamp(24px,6vw,96px);margin-bottom:var(--heading-space)}
+.section-head h2 {font:var(--section-title);letter-spacing:-.055em}
 .section-head p {max-width:44ch;color:var(--soft)}
 
 .track-group {margin-top:clamp(40px,5vw,72px);scroll-margin-top:84px}
-.track-group h3 {display:flex;align-items:baseline;gap:14px;margin-bottom:20px;font:600 clamp(26px,2.6vw,36px)/1.2 var(--sans);letter-spacing:-.03em}
+.track-group h3 {display:flex;align-items:baseline;gap:14px;margin-bottom:20px;font:var(--subheading);letter-spacing:-.03em}
 .track-group h3 span {font-size:17px;font-weight:400;letter-spacing:0;color:var(--soft)}
 #ml h3 {color:var(--amber)}#de h3 {color:var(--jade)}
 .cards {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
 .cards li {display:flex}
-.card {position:relative;display:flex;flex-direction:column;gap:10px;width:100%;min-height:100%;padding:24px 22px 22px;background:var(--surface);color:var(--ink);text-decoration:none}
+.card {position:relative;display:flex;flex-direction:column;gap:10px;width:100%;min-height:100%;padding:var(--panel-pad);background:var(--surface);color:var(--ink);text-decoration:none}
 a.card:is(:hover,:focus-visible) {background:var(--surface-2)}
 .card-foot {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding-top:12px}
 .card-meta {font-size:15px;color:var(--soft)}
@@ -118,21 +118,29 @@ div.card {cursor:default}
 @media print {.flight {display:none}}
 
 /* All project cards share six content rows and one optional evidence row. */
-#directory .cards {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:0}
-#directory .cards li {display:grid;grid-row:span 7;grid-template-rows:subgrid;background:var(--surface);margin-bottom:12px}
-#directory .card {display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;min-height:0}
-#directory .card > * {align-self:start}
-#directory .card > * + * {margin-top:10px}
+.casebook .cards {grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--panel-gap);row-gap:0}
+.casebook .cards li {display:grid;grid-row:span 7;grid-template-rows:subgrid;background:var(--surface);margin-bottom:12px}
+.casebook .card {display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;min-height:0}
+.casebook .card > * {align-self:start}
+.casebook .card > * + * {margin-top:10px}
 #directory .card .chips {padding-top:8px}
-#directory .card-foot {align-self:start;align-items:baseline}
+.casebook .card-foot {align-self:start;align-items:baseline}
 #directory .go {white-space:nowrap}
-#directory a.card:hover {transform:none}
-.evidence-link {display:flex;align-items:center;min-height:44px;padding:6px 22px;color:var(--ink);border-top:1px solid var(--surface-2);font-size:.88rem;text-underline-offset:.22em}
+.casebook a.card:hover {transform:none}
+.evidence-link {display:flex;align-items:center;min-height:44px;padding:6px var(--panel-pad);color:var(--ink);border-top:1px solid var(--surface-2);font-size:.88rem;text-underline-offset:.22em}
 .evidence-link:is(:hover,:focus-visible) {background:var(--surface-2)}
 @media (min-width:761px) and (max-width:999px) {
-  #directory .cards {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .casebook .cards {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px) {
-  #directory .cards {display:grid;grid-template-columns:none;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:84%}
-  #directory .cards li {margin-bottom:0}
+  .casebook .cards {display:grid;grid-template-columns:none;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:84%}
+  .casebook .cards li {margin-bottom:0}
+  .honors .cards {grid-template-rows:repeat(5,auto)}
 }
+
+.honors .cards li,.honors .card {grid-row:span 5}
+.honors .card-title {grid-row:1}
+.honors .hook {grid-row:2}
+.honors .hook-note {grid-row:3}
+.honors .card-text {grid-row:4}
+.honors .card-foot {grid-row:5}
